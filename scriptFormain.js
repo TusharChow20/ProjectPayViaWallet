@@ -1,18 +1,33 @@
 const checkPin = 1234;
 
+//fuction for get value from input feild
+function inputHandle(givenId){
+    return document.getElementById(givenId).value;
+}
+
+// fuction for set the innertext 
+function setInnerText(text){
+    document.getElementById('available-balance').innerText = text;
+}
+
+// function for get inner text 
+
+function innerTextAccess (id){
+    return document.getElementById(id).innerText
+}
+
 document.getElementById('btn-addMoney').addEventListener('click', function(event){
     event.preventDefault()
-    const selectBank = document.getElementById('bank-id').value 
-    const selectAccountNum = document.getElementById('bank-account-id').value
-    const selectAmount = parseInt(document.getElementById('add-amount-id').value)
-    const selectPin = document.getElementById('pin-id').value
+    const selectBank = inputHandle('bank-id')
+    const selectAccountNum = inputHandle('bank-account-id')
+    const selectAmount = parseInt(inputHandle('add-amount-id'))
+    const selectPin = inputHandle('pin-id')
 
-    const availableBalance = parseInt(document.getElementById('available-balance').innerText)
+    const availableBalance = parseInt(innerTextAccess('available-balance'))
 
     if(selectAccountNum.length ==11 && parseInt(selectPin)==checkPin){
         const newBalance = selectAmount + availableBalance
-
-        document.getElementById('available-balance').innerText = newBalance
+        setInnerText(newBalance)
     }
     else{
         alert('Please Provide a Valid Account Number or pin')
@@ -23,23 +38,23 @@ document.getElementById('btn-addMoney').addEventListener('click', function(event
 
 document.getElementById('btn-cashout').addEventListener('click',function(event){
     event.preventDefault()
-    const mainBalance = document.getElementById('available-balance').innerText
-    const amountWithdraw=document.getElementById('withdraw-amount-id').value
-    const agentAccount= document.getElementById('agent-account-id').value
+    const mainBalance = innerTextAccess('available-balance')
+    const amountWithdraw=inputHandle('withdraw-amount-id')
+    const agentAccount= inputHandle('agent-account-id')
 
-    const pinNumber = document.getElementById('pin-id').value
+    const pinNumber = inputHandle('cashout-pin')
 
     if(agentAccount.length!=11 ){
         
         alert('Account Must Be 11 digit')
         return;
     }
-    if(parseInt(pinNumber)== checkPin){
+    if(parseInt(pinNumber) != checkPin){
         alert('PIN is wrong.')
         return;
     }
     const newBalance = parseInt(mainBalance) - parseInt(amountWithdraw)
-    document.getElementById('available-balance').innerText = newBalance
+    setInnerText(newBalance);
 
 })
 
